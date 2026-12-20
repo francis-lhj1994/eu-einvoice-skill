@@ -7,7 +7,7 @@ description: Build, validate, auto-fix, audit, and convert European EN 16931 ele
 
 Use this skill whenever implementing, debugging, validating, or converting European electronic invoices (`EN 16931`, `XRechnung 3.0`, `Factur-X 1.07`, `ZUGFeRD 2.3/2.4`, `Peppol BIS Billing 3.0`, `KSeF FA(3)`, `FatturaPA 1.2.2`, `Facturae 3.2.2`), European tax/Peppol identifiers, SEPA `pain.001` batch payments, `camt.053` bank reconciliation, or DATEV EXTF / French FEC accounting exports.
 
-## 1. Zero-Install Remote MCP (`v2.8.0`, `12` Tools), Claude Code Plugin, Docker & CLI Verification
+## 1. Zero-Install Remote MCP (`v2.9.0`, `13` Tools), Claude Code Plugin, Docker & CLI Verification
 
 Never guess whether generated XML, VAT/Peppol check digits, or IBAN/Leitweg checksums pass statutory rules. Validate deterministically using LevelPDF's stateless zero-retention Edge MCP, GHCR Docker container, or CLI (100% free, no API key):
 
@@ -15,8 +15,8 @@ Never guess whether generated XML, VAT/Peppol check digits, or IBAN/Leitweg chec
 ```bash
 claude mcp add --transport http levelpdf https://levelpdf.com/mcp
 ```
-Exposed deterministic MCP tools (`12` tools):
-- `validate_einvoice_xml` (`xml`, `autoFix: true`) — Checks EN 16931, KoSIT XRechnung 3.0, Peppol BIS 3.0, KSeF FA(3), FatturaPA 1.2.2, Facturae 3.2.2, and CII rules; recalculates `BR-CO-10..16` cent summations.
+Exposed deterministic MCP tools (`13` tools):
+- `validate_einvoice_xml` (`xml`, `autoFix: true`) — Checks EN 16931, KoSIT XRechnung 3.0 (incl. `BR-DE-18 #SKONTO#` trailing-newline & dot-decimal rule), Peppol BIS 3.0, KSeF FA(3), FatturaPA 1.2.2, Facturae 3.2.2, and CII rules; recalculates `BR-CO-10..16` cent summations.
 - `generate_einvoice_credit_note` (`xml`, `mode`: `FULL_CANCELLATION` | `PARTIAL_ADJUSTMENT`, `reasonCode`, `targetProfile`) — Generates `UNTDID 1001` `TypeCode 381` Credit Notes (`UBL <CreditNote>` or `CII 381` + optional `PDF/A-3b`) with automatic `BT-25` / `BT-26` linkage.
 - `summarize_eu_vat_and_gobd_manifest` (`xmlList`, `jurisdiction`: `DE_USTVA` | `FR_CA3` | `NL_BTW` | `BE_INTERVAT` | `PL_JPK_V7M` | `ES_MODELO_303` | `IT_LIQUIDAZIONE_IVA`, optional `companyVatId`) — Nets `381` credit notes against `380` invoices, calculates statutory EU VAT return boxes & intra-EU EC Sales Lists (`ZM` / `ICP` / `Modelo 349`), and emits German `GoBD` / `GDPdU index.xml` + `SHA-256` integrity manifests.
 - `convert_einvoice_format` (`xml`, `targetProfile`: `XRECHNUNG_3_0_UBL` | `PEPPOL_BIS_3_0` | `FACTURX_EN16931` | `ZUGFERD_EN16931`).
@@ -24,7 +24,8 @@ Exposed deterministic MCP tools (`12` tools):
 - `export_einvoice_to_datev_fec` (`xmlList`, `format`: `datev-extf` | `french-fec` | `erp-csv`, `chart`: `SKR03` | `SKR04`).
 - `generate_sepa_pain001_batch_xml` (`xmlList`, `debtorName`, `debtorIban`, `version`: `pain.001.001.09` | `pain.001.001.03`) — Automatically quarantines `BT-81=59` Direct Debit invoices so AP teams never double-pay auto-debited bills.
 - `generate_sepa_pain008_direct_debit_xml` (`xmlList` or `csvText`, `creditorName`, `creditorIban`, `creditorIdentifier` `BT-90`, `localInstrument`: `CORE` | `B2B`, `version`: `pain.008.001.08` | `pain.008.001.02`, optional `includeMandatePdfBase64`) — Generates ISO 20022 SEPA Direct Debit batch XML with EPC058-16 Creditor ID Mod 97-10 check & 7-language A4 Mandate PDF.
-- `reconcile_camt053_bank_statement` (`camtXml`, optional `invoiceXmlList`, `csvFormat`: `excel-csv` | `datev-bank-csv`).
+- `reconcile_camt053_bank_statement` (`camtXml`, optional `invoiceXmlList`, `csvFormat`: `excel-csv` | `datev-bank-csv`) — Includes automatic `KoSIT BR-DE-18 #SKONTO#` early-payment cash discount recognition (`PAID_SKONTO`).
+- `calculate_eu_late_payment_dunning` (`xmlList` or `csvText`, `jurisdiction`: `DE` | `FR` | `NL` | `BE` | `ES` | `IT` | `PL`, `stage`: `STAGE_1_REMINDER` | `STAGE_2_FORMAL` | `STAGE_3_FINAL`, optional `includeFirstNoticePdfBase64`) — Computes `Directive 2011/7/EU` statutory B2B default interest (`ACT/365` + `€40` flat fee) and renders 7-language A4 Dunning PDFs with `EPC069-12` SEPA GiroCode QR.
 - `verify_eu_vat_and_peppol_id` (`identifier`, optional `countryHint`) — Pure-offline mathematical check-digit & Peppol `schemeID` (`BT-34`/`BT-49`) verifier across `DE`, `FR`, `BE`, `NL`, `PL`, `IT`, `ES`, `AT`, `CH`.
 - `verify_sepa_iban_and_rf` (`iban`, optional `invoiceReference`) — Pure-offline ISO 13616 IBAN Mod-97-10 & ISO 11649 Structured Creditor Reference (`RF`) validator.
 - `build_sepa_epc_qr_payload` (`beneficiaryName`, `iban`, `amountEur`, `remittanceReference`) & `compute_german_leitweg_id` (`coarseId`, `fineId`).
@@ -65,7 +66,7 @@ npx -y github:francis-lhj1994/en16931-cli convert invoice.xml --to pdfa3 --out i
    - Embed `factur-x.xml` as `/EmbeddedFile` (`Subtype /text#2Fxml`) with `/Filespec` `/AFRelationship /Alternative` linked from `/Catalog /AF` and `/Names /EmbeddedFiles`, uncompressed XMP RDF (`pdfaid:part=3`, `pdfaid:conformance=B`, `fx:ConformanceLevel=EN 16931`), calibrated `sRGB IEC61966-2.1` `/OutputIntents`, embedded Unicode TrueType (`FontFile2`), and PDF Trailer `/ID`.
    - Always verify that the visible PDF human layer (`IBAN`, `Payable Amount`, `Seller VAT`) matches the embedded `/AF` XML payload (`BT-84`, `BT-115`, `BT-31`) to prevent hybrid invoice IBAN-spoofing attacks.
 
-## 3. Interactive Zero-Upload Browser References (`36` Tools · `1,380` Endpoints)
-- Visual Generator, Validator, 381 Credit Note / Storno Generator, EU VAT Return (`UStVA`/`CA3`/`BTW`/`ZM`) & GoBD Audit ZIP Packager, DATEV EXTF / FEC Exporter, SEPA pain.001 & pain.008 Direct Debit, camt.053 Reconciler & PDF/A-3b Studio: https://levelpdf.com
-- Full 1,380-Route & 50-Rule Schematron AI Reference: https://levelpdf.com/llms-full.txt
+## 3. Interactive Zero-Upload Browser References (`37` Tools · `1,457` Endpoints)
+- Visual Generator, Validator, 381 Credit Note / Storno Generator, EU 2011/7/EU Late-Payment Interest & Dunning PDF Generator, EU VAT Return (`UStVA`/`CA3`/`BTW`/`ZM`) & GoBD Audit ZIP Packager, DATEV EXTF / FEC Exporter, SEPA pain.001 & pain.008 Direct Debit, camt.053 Reconciler & PDF/A-3b Studio: https://levelpdf.com
+- Full 1,457-Route & 51-Rule Schematron AI Reference: https://levelpdf.com/llms-full.txt
 - OpenAPI 3.1 Spec: https://levelpdf.com/openapi.json
