@@ -1,0 +1,60 @@
+{
+  "name": "eu-einvoice-skill",
+  "version": "2.9.1",
+  "description": "AI Coding Agent Skill (Claude Code, Cursor, Windsurf, Codex) for European EN 16931 E-Invoicing (Peppol BIS 3.0 UBL, XRechnung 3.0 incl. KoSIT BR-DE-18 #SKONTO#, Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, KSeF FA(3), FatturaPA, Facturae), DATEV EXTF / French FEC, GoBD SHA-256 & ISO 20022 SEPA pain.001/pain.008/camt.053 — powered by LevelPDF.com.",
+  "type": "module",
+  "main": "./bin/install-skill.mjs",
+  "bin": {
+    "eu-einvoice-skill": "bin/install-skill.mjs"
+  },
+  "files": [
+    "bin/",
+    "SKILL.md",
+    "skills/",
+    ".claude-plugin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "homepage": "https://levelpdf.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/francis-lhj1994/eu-einvoice-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/francis-lhj1994/eu-einvoice-skill/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "agent-skill",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "mcp",
+    "en16931",
+    "xrechnung",
+    "factur-x",
+    "zugferd",
+    "peppol",
+    "peppol-to-pdf",
+    "pdf-to-ubl",
+    "csv-to-zugferd",
+    "ksef",
+    "fatturapa",
+    "facturae",
+    "pdfa3",
+    "einvoice",
+    "e-invoicing",
+    "datev",
+    "fec",
+    "gobd",
+    "sepa",
+    "pain001",
+    "pain008",
+    "camt053",
+    "dunning",
+    "levelpdf"
+  ]
+}
