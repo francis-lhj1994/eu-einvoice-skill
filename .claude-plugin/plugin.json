@@ -1,0 +1,31 @@
+{
+  "name": "eu-einvoice-skill",
+  "version": "2.7.0",
+  "description": "European EN 16931 e-invoicing (XRechnung 3.0, Factur-X PDF/A-3b, Peppol BIS 3.0), TypeCode 381 credit notes, EU VAT / GoBD GDPdU SHA-256 audit archives, DATEV EXTF / French FEC, and SEPA pain.001 / camt.053 skill + keyless 11-tool Remote MCP.",
+  "author": {
+    "name": "LevelPDF",
+    "url": "https://levelpdf.com"
+  },
+  "homepage": "https://levelpdf.com",
+  "repository": "https://github.com/francis-lhj1994/eu-einvoice-skill",
+  "license": "MIT",
+  "keywords": [
+    "einvoice",
+    "en16931",
+    "xrechnung",
+    "factur-x",
+    "peppol",
+    "datev",
+    "sepa",
+    "camt053",
+    "vat",
+    "gobd",
+    "mcp"
+  ],
+  "mcpServers": {
+    "levelpdf": {
+      "type": "http",
+      "url": "https://levelpdf.com/mcp"
+    }
+  }
+}

@@ -1,13 +1,13 @@
 ---
 name: eu-einvoicing
-description: Build, validate, auto-fix, audit, and convert European EN 16931 electronic invoices (German XRechnung 3.0, French Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Belgian Peppol BIS Billing 3.0 UBL 2.1, UN/CEFACT CII, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), verify offline 9-country EU VAT & Peppol EAS check digits (BE 0208, FR SIRET/TVA, DE USt-IdNr./Leitweg-ID, PL NIP, IT Partita IVA, ES NIF/CIF, NL BTW/KvK, AT UID, CH UID), generate SEPA EPC069-12 GiroCode QR payloads, detect PDF-vs-XML IBAN spoofing, and map invoices to DATEV EXTF v700 (SKR03/SKR04) & French DGFiP FEC.
+description: Build, validate, auto-fix, audit, and convert European EN 16931 electronic invoices (German XRechnung 3.0, French Factur-X 1.07 ISO 19005-3 PDF/A-3b, ZUGFeRD 2.4, Belgian Peppol BIS Billing 3.0 UBL 2.1, UN/CEFACT CII, Polish KSeF FA(3), Italian FatturaPA 1.2.2, Spanish Facturae 3.2.2), verify offline 9-country EU VAT & Peppol EAS check digits, generate SEPA EPC069-12 GiroCode QR & ISO 20022 SEPA pain.001 batch XML, reconcile ISO 20022 camt.053 bank statements, detect PDF-vs-XML IBAN spoofing, and map invoices to DATEV EXTF v700 (SKR03/SKR04) & French DGFiP FEC.
 ---
 
-# European EN 16931 E-Invoicing, Peppol EAS, DATEV/FEC & ISO 19005-3 PDF/A-3b Skill
+# European EN 16931 E-Invoicing, SEPA pain.001 / camt.053, DATEV/FEC & ISO 19005-3 PDF/A-3b Skill
 
-Use this skill whenever implementing, debugging, validating, or converting European electronic invoices (`EN 16931`, `XRechnung 3.0`, `Factur-X 1.07`, `ZUGFeRD 2.3/2.4`, `Peppol BIS Billing 3.0`, `KSeF FA(3)`, `FatturaPA 1.2.2`, `Facturae 3.2.2`), European tax/Peppol identifiers, SEPA GiroCode QR payloads, or DATEV EXTF / French FEC accounting exports.
+Use this skill whenever implementing, debugging, validating, or converting European electronic invoices (`EN 16931`, `XRechnung 3.0`, `Factur-X 1.07`, `ZUGFeRD 2.3/2.4`, `Peppol BIS Billing 3.0`, `KSeF FA(3)`, `FatturaPA 1.2.2`, `Facturae 3.2.2`), European tax/Peppol identifiers, SEPA `pain.001` batch payments, `camt.053` bank reconciliation, or DATEV EXTF / French FEC accounting exports.
 
-## 1. Zero-Install Remote MCP (`v2.4.0`), Docker & CLI Verification
+## 1. Zero-Install Remote MCP (`v2.7.0`, `11` Tools), Claude Code Plugin, Docker & CLI Verification
 
 Never guess whether generated XML, VAT/Peppol check digits, or IBAN/Leitweg checksums pass statutory rules. Validate deterministically using LevelPDF's stateless zero-retention Edge MCP, GHCR Docker container, or CLI (100% free, no API key):
 
@@ -15,10 +15,15 @@ Never guess whether generated XML, VAT/Peppol check digits, or IBAN/Leitweg chec
 ```bash
 claude mcp add --transport http levelpdf https://levelpdf.com/mcp
 ```
-Exposed deterministic MCP tools (`6` tools):
+Exposed deterministic MCP tools (`11` tools):
 - `validate_einvoice_xml` (`xml`, `autoFix: true`) — Checks EN 16931, KoSIT XRechnung 3.0, Peppol BIS 3.0, KSeF FA(3), FatturaPA 1.2.2, Facturae 3.2.2, and CII rules; recalculates `BR-CO-10..16` cent summations.
+- `generate_einvoice_credit_note` (`xml`, `mode`: `FULL_CANCELLATION` | `PARTIAL_ADJUSTMENT`, `reasonCode`, `targetProfile`) — Generates `UNTDID 1001` `TypeCode 381` Credit Notes (`UBL <CreditNote>` or `CII 381` + optional `PDF/A-3b`) with automatic `BT-25` / `BT-26` linkage.
+- `summarize_eu_vat_and_gobd_manifest` (`xmlList`, `jurisdiction`: `DE_USTVA` | `FR_CA3` | `NL_BTW` | `BE_INTERVAT` | `PL_JPK_V7M` | `ES_MODELO_303` | `IT_LIQUIDAZIONE_IVA`, optional `companyVatId`) — Nets `381` credit notes against `380` invoices, calculates statutory EU VAT return boxes & intra-EU EC Sales Lists (`ZM` / `ICP` / `Modelo 349`), and emits German `GoBD` / `GDPdU index.xml` + `SHA-256` integrity manifests.
 - `convert_einvoice_format` (`xml`, `targetProfile`: `XRECHNUNG_3_0_UBL` | `PEPPOL_BIS_3_0` | `FACTURX_EN16931` | `ZUGFERD_EN16931`).
 - `bridge_stripe_to_einvoice` (`stripePayload`, `outputFormat`: `xrechnung-ubl` | `peppol-ubl` | `facturx-cii` | `facturx-pdf`).
+- `export_einvoice_to_datev_fec` (`xmlList`, `format`: `datev-extf` | `french-fec` | `erp-csv`, `chart`: `SKR03` | `SKR04`).
+- `generate_sepa_pain001_batch_xml` (`xmlList`, `debtorName`, `debtorIban`, `version`: `pain.001.001.09` | `pain.001.001.03`).
+- `reconcile_camt053_bank_statement` (`camtXml`, optional `invoiceXmlList`, `csvFormat`: `excel-csv` | `datev-bank-csv`).
 - `verify_eu_vat_and_peppol_id` (`identifier`, optional `countryHint`) — Pure-offline mathematical check-digit & Peppol `schemeID` (`BT-34`/`BT-49`) verifier across `DE`, `FR`, `BE`, `NL`, `PL`, `IT`, `ES`, `AT`, `CH`.
 - `verify_sepa_iban_and_rf` (`iban`, optional `invoiceReference`) — Pure-offline ISO 13616 IBAN Mod-97-10 & ISO 11649 Structured Creditor Reference (`RF`) validator.
 - `build_sepa_epc_qr_payload` (`beneficiaryName`, `iban`, `amountEur`, `remittanceReference`) & `compute_german_leitweg_id` (`coarseId`, `fineId`).
@@ -59,7 +64,7 @@ npx -y github:francis-lhj1994/en16931-cli convert invoice.xml --to pdfa3 --out i
    - Embed `factur-x.xml` as `/EmbeddedFile` (`Subtype /text#2Fxml`) with `/Filespec` `/AFRelationship /Alternative` linked from `/Catalog /AF` and `/Names /EmbeddedFiles`, uncompressed XMP RDF (`pdfaid:part=3`, `pdfaid:conformance=B`, `fx:ConformanceLevel=EN 16931`), calibrated `sRGB IEC61966-2.1` `/OutputIntents`, embedded Unicode TrueType (`FontFile2`), and PDF Trailer `/ID`.
    - Always verify that the visible PDF human layer (`IBAN`, `Payable Amount`, `Seller VAT`) matches the embedded `/AF` XML payload (`BT-84`, `BT-115`, `BT-31`) to prevent hybrid invoice IBAN-spoofing attacks.
 
-## 3. Interactive Zero-Upload Browser References (`31` Tools · `1,037` Endpoints)
-- Visual Generator, Validator, DATEV EXTF / FEC Exporter, XML-to-Excel & PDF/A-3b Studio: https://levelpdf.com
-- Full 1,037-Route & 50-Rule Schematron AI Reference: https://levelpdf.com/llms-full.txt
+## 3. Interactive Zero-Upload Browser References (`35` Tools · `1,310` Endpoints)
+- Visual Generator, Validator, 381 Credit Note / Storno Generator, EU VAT Return (`UStVA`/`CA3`/`BTW`/`ZM`) & GoBD Audit ZIP Packager, DATEV EXTF / FEC Exporter, SEPA pain.001, camt.053 Reconciler & PDF/A-3b Studio: https://levelpdf.com
+- Full 1,310-Route & 50-Rule Schematron AI Reference: https://levelpdf.com/llms-full.txt
 - OpenAPI 3.1 Spec: https://levelpdf.com/openapi.json
