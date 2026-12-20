@@ -8,8 +8,8 @@
     {
       "name": "eu-einvoice-skill",
       "source": "./",
-      "description": "European EN 16931 e-invoicing, 381 credit notes, EU VAT / GoBD audit archives, DATEV/FEC & SEPA pain.001/camt.053 skill + keyless 11-tool Remote MCP.",
-      "version": "2.7.0"
+      "description": "European EN 16931 e-invoicing, 381 credit notes, EU VAT / GoBD audit archives, DATEV/FEC & SEPA pain.001/pain.008/camt.053 skill + keyless 12-tool Remote MCP.",
+      "version": "2.8.0"
     }
   ]
 }
