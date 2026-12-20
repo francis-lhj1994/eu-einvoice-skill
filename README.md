@@ -2,7 +2,7 @@
 
 [![EN 16931 Verified by LevelPDF.com](https://levelpdf.com/api/v1/badge/en16931.svg)](https://levelpdf.com)
 [![Glama MCP Quality A](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp/badges/score.svg)](https://glama.ai/mcp/servers/francis-lhj1994/levelpdf-mcp)
-[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.francis--lhj1994%2Flevelpdf--mcp_v2.4.0-111827)](https://registry.modelcontextprotocol.io/v0/servers?search=levelpdf)
+[![Official MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.francis--lhj1994%2Flevelpdf--mcp_v2.6.0-111827)](https://registry.modelcontextprotocol.io/v0/servers?search=levelpdf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Official **AI Coding Agent Skill (`SKILL.md`)** for **Claude Code, Cursor, OpenAI Codex, Windsurf, and Google Antigravity** — equipping agents to implement, validate, auto-fix, audit for PDF-vs-XML IBAN fraud, verify 9-country EU VAT & Peppol EAS check digits offline, and export **European `EN 16931` electronic invoices** (**German `XRechnung 3.0`**, **French `Factur-X 1.07 ISO 19005-3 PDF/A-3b`**, **`ZUGFeRD 2.4`**, **Belgian `Peppol BIS Billing 3.0`**, **Polish `KSeF FA(3)`**, **Italian `FatturaPA 1.2.2`**, and **Spanish `Facturae 3.2.2`**) to **DATEV EXTF v700 (`SKR03`/`SKR04`)**, **French DGFiP `FEC`**, and **Excel `.CSV`** using **[LevelPDF.com](https://levelpdf.com)**.
@@ -15,7 +15,7 @@ Official **AI Coding Agent Skill (`SKILL.md`)** for **Claude Code, Cursor, OpenA
 npx skills add francis-lhj1994/eu-einvoice-skill
 ```
 
-And connect the zero-install stateless **Remote MCP Server (`v2.4.0`, 6 Tools)**:
+And connect the zero-install stateless **Remote MCP Server (`v2.6.0`, 10 Tools)**:
 
 ```bash
 claude mcp add --transport http levelpdf https://levelpdf.com/mcp
@@ -25,7 +25,10 @@ claude mcp add --transport http levelpdf https://levelpdf.com/mcp
 
 ## Ecosystem Links
 
-- **[LevelPDF.com Global Studio (31 Free Zero-Upload Browser Tools · 1,037 Localized Pages)](https://levelpdf.com)**
+- **[LevelPDF.com Global Studio (34 Free Zero-Upload Browser Tools · 1,240 Localized Pages)](https://levelpdf.com)**
+- **[1-Click EN 16931 Credit Note (381) / Stornorechnung / Facture d’Avoir Generator](https://levelpdf.com/en/einvoice-credit-note-381-cancellation-generator)**
+- **[ISO 20022 camt.053 Bank Statement XML → Excel/DATEV CSV & E-Invoice Reconciler](https://levelpdf.com/en/camt053-bank-statement-xml-to-excel-csv-einvoice-reconciler)**
+- **[Bulk E-Invoice XML → ISO 20022 SEPA pain.001 Bank Batch XML](https://levelpdf.com/en/einvoice-xml-to-sepa-pain001-bank-batch-xml)**
 - **[E-Invoice XML & ZUGFeRD PDF → DATEV EXTF v700 (SKR03/SKR04) & French FEC Converter](https://levelpdf.com/en/einvoice-xml-to-datev-extf-fec-accounting-csv)**
 - **[Multi-Format E-Invoice XML & Hybrid PDF → Excel (.CSV Line-Items) & JSON Converter](https://levelpdf.com/en/convert-einvoice-xml-to-excel-csv-json)**
 - **[Hybrid PDF vs. Embedded XML Discrepancy & IBAN-Phishing Detector](https://levelpdf.com/en/hybrid-pdf-xml-discrepancy-iban-fraud-checker)**
