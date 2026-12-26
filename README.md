@@ -8,7 +8,7 @@
 > [!TIP]
 > **Prefer a Zero-Install Visual Browser UI (0 Bytes Uploaded · 100% Local Browser RAM · No Login)?**
 > - **[Open All 39 Free Browser PDF & EU EN 16931 Tools on LevelPDF.com →](https://levelpdf.com)**
-> - **[Bulk 1–500 Peppol & XRechnung XML to Printable A4 PDF (.ZIP) →](https://levelpdf.com/en/bulk-peppol-xrechnung-xml-to-pdf-batch-validator)** · **[Download 18 Free Sample XML & PDF/A-3b Test Files →](https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download)**
+> - **[Bulk 1–500 Peppol & XRechnung XML to Printable A4 PDF (.ZIP) →](https://levelpdf.com/en/bulk-peppol-xrechnung-xml-to-pdf-batch-validator)** · **[Download 21 Sample XML & PDF/A-3b Test Files →](https://levelpdf.com/en/xrechnung-zugferd-peppol-sample-xml-pdf-download)**
 > - **1-Click Live Demos:** [🇩🇪 XRechnung 3.0 + `#SKONTO#`](https://levelpdf.com/de/xrechnung-zugferd-anzeigen?sample=xrechnung-3-skonto-ubl) · [🇧🇪 Peppol `0208` → PDF](https://levelpdf.com/nl/peppol-ubl-naar-pdf?sample=peppol-be-0208-ubl)
 
 Official **AI Coding Agent Skill (`SKILL.md`)** for **Claude Code, Cursor, OpenAI Codex, Windsurf, and Google Antigravity** — equipping agents to implement, validate, auto-fix, audit for PDF-vs-XML IBAN fraud, verify 9-country EU VAT & Peppol EAS check digits offline, and export **European `EN 16931` electronic invoices** (**German `XRechnung 3.0`**, **French `Factur-X 1.07 ISO 19005-3 PDF/A-3b`**, **`ZUGFeRD 2.4`**, **Belgian `Peppol BIS Billing 3.0`**, **Polish `KSeF FA(3)`**, **Italian `FatturaPA 1.2.2`**, and **Spanish `Facturae 3.2.2`**) to **DATEV EXTF v700 (`SKR03`/`SKR04`)**, **French DGFiP `FEC`**, and **Excel `.CSV`** using **[LevelPDF.com](https://levelpdf.com)**.
